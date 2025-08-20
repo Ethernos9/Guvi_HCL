@@ -1,0 +1,84 @@
+1. Cloning
+Command:
+
+git clone <repository-url>
+Example:
+
+git clone https://github.com/user/repo.git
+Explanation:
+Copies a remote repository to your local machine, including all files, branches, and commit history.
+
+2. Stashing
+Command:
+
+git stash
+Example:
+
+git stash
+Explanation:
+Temporarily saves your uncommitted changes (both staged and unstaged) so you can work on something else. Later, you can apply the saved changes back.
+
+To apply stashed changes:
+git stash apply
+
+
+3. Rebasing
+Command:
+git rebase <branch>
+Example:
+
+git checkout feature
+git rebase main
+Explanation:
+Moves your feature branch commits on top of the latest commit in the main branch, creating a cleaner, linear history. Rebasing rewrites commit history.
+
+4. Merging
+Command:
+
+git merge <branch>
+Example:
+
+git checkout main
+git merge feature
+Explanation:
+Combines the changes from the feature branch into the main branch. Unlike rebase, merge preserves the complete history and creates a merge commit if necessary.
+
+5. Rollback
+Rollback can mean different things. Two common types:
+
+Undo last commit but keep changes:
+
+git reset --soft HEAD~1
+Undo last commit and discard changes:
+
+git reset --hard HEAD~1
+Explanation:
+git reset moves HEAD backward.
+
+--soft: Undo commit but keep changes staged.
+
+--hard: Undo commit and discard all changes.
+
+6. Reset
+Command:
+
+git reset [--soft | --mixed | --hard] <commit>
+Example:
+
+git reset --hard abc1234
+Explanation:
+Resets your branch to a specific commit:
+
+--soft: Moves HEAD, keeps changes staged
+
+--mixed (default): Moves HEAD, unstages changes but keeps files modified
+
+--hard: Moves HEAD and discards all changes after the commit
+
+
+View commit history:
+git log --oneline
+Undo changes in working directory:
+
+
+git checkout -- <file>
